@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کلاینت زنده سروش‌پلاس</title>
+<style>
+:root{color-scheme:dark;--bg:#09111e;--panel:#101d2d;--panel2:#15263a;--line:#243b52;--text:#edf5ff;--muted:#8fa5bd;--accent:#27d4ad;--blue:#4b9eff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#17334b 0,transparent 38%),var(--bg);color:var(--text);font:14px Tahoma,Arial,sans-serif;height:100vh;overflow:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:#04251e;font-weight:bold}button.ghost{background:#20364e;color:var(--text)}button:disabled{opacity:.5;cursor:wait}
+.login{max-width:420px;margin:12vh auto;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:22px}.login h1{margin-top:0}.login input{width:100%;margin:12px 0;padding:13px;background:#091522;border:1px solid var(--line);border-radius:10px;color:white}
+.app{height:100vh;display:grid;grid-template-columns:310px minmax(0,1fr) 260px;max-width:1500px;margin:auto;border-inline:1px solid var(--line);background:#0b1624}
+.side{min-width:0;border-left:1px solid var(--line);display:flex;flex-direction:column;background:rgba(13,26,41,.94)}
+.brand{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand b{font-size:17px}.brand small{display:block;color:var(--muted);margin-top:5px}
+.accountbar{padding:12px;border-bottom:1px solid var(--line)}select,.search{width:100%;background:#0a1725;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:10px}
+.search{margin-top:9px}.tabs{display:flex;gap:7px;padding:10px}.tabs button{flex:1;padding:9px}.tabs .active{background:#1eaf91;color:white}
+.scroll{overflow:auto;min-height:0;flex:1}.chat{padding:13px 14px;border-bottom:1px solid #1b3044;cursor:pointer}.chat:hover,.chat.selected{background:#183149}.chat strong{display:block;font-size:13px;margin-bottom:6px}.chat small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.main{display:flex;flex-direction:column;min-width:0;background:linear-gradient(180deg,#0c1b2a,#0b1522)}.topbar{height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);gap:12px}.topbar strong{font-size:15px}.topbar small{display:block;color:var(--muted);margin-top:5px}
+.messages{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:min(75%,620px);padding:11px 13px;border-radius:15px;background:#1a3047;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;align-self:flex-start}.bubble.out{align-self:flex-end;background:#075b50}.bubble time{display:block;color:#a9bfd0;font-size:10px;margin-top:5px;text-align:left}.composer{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line)}.composer textarea{flex:1;resize:none;max-height:120px;min-height:45px;padding:12px;background:#101f30;border:1px solid var(--line);border-radius:12px;color:white;outline:none}
+.profile{border-right:1px solid var(--line);padding:18px;overflow:auto}.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1b9c8c,#24578a);display:grid;place-items:center;font-size:27px;font-weight:bold;margin:8px auto 14px}.profile h3{text-align:center;margin:0 0 6px}.profile p{text-align:center;color:var(--muted);font-size:12px}.info{margin-top:20px;padding:12px;background:#13263a;border:1px solid var(--line);border-radius:12px}.info label{color:var(--muted);font-size:11px;display:block;margin-bottom:5px}.info b{overflow-wrap:anywhere}
+.muted{color:var(--muted)}.status{font-size:12px;color:var(--muted);padding:10px 14px}.empty{margin:auto;text-align:center;color:var(--muted);padding:25px;line-height:2}.hide{display:none!important}.error{color:#ff9c9c}
+@media(max-width:950px){.app{grid-template-columns:270px minmax(0,1fr)}.profile{display:none}}
+@media(max-width:620px){body{overflow:hidden}.app{grid-template-columns:1fr;height:100dvh}.side{display:none}.app.mobile-list .side{display:flex}.app.mobile-list .main{display:none}.topbar{height:60px}.messages{padding:12px}.bubble{max-width:88%}.back{display:inline-block!important}}
+.back{display:none;background:#20364e;color:white;padding:8px 10px}
+</style></head>
+<body>
+<section id="login" class="login"><h1>کلاینت زنده سروش‌پلاس</h1><p class="muted">برای مشاهدهٔ زندهٔ حساب متصل‌شده، رمز پنل مدیریت را وارد کن.</p><input id="token" type="password" placeholder="ADMIN_TOKEN"><button id="connect" style="width:100%">اتصال به حساب</button><p id="loginStatus" class="status"></p><p class="muted" style="font-size:12px">برای اتصال حساب جدید، مینی‌اپ ورود را از ربات باز کن.</p></section>
+<div id="app" class="app hide">
+<aside class="side">
+ <div class="brand"><div><b> S+ · Live</b><small>کلاینت شخصی سروش‌پلاس</small></div><span id="liveDot">●</span></div>
+ <div class="accountbar"><select id="accounts"></select><input id="search" class="search" placeholder="جست‌وجوی گفتگو..."></div>
+ <div class="tabs"><button id="chatsTab" class="active">گفتگوها</button><button id="contactsTab" class="ghost">مخاطبین</button></div>
+ <div id="items" class="scroll"><div class="empty">در حال دریافت گفتگوها…</div></div>
+ <div id="sideStatus" class="status">اتصال زنده</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="back" id="back">بازگشت</button><div><strong id="chatTitle">گفتگویی انتخاب نشده</strong><small id="chatSub">حساب سروش‌پلاس</small></div></div><button class="ghost" id="refresh">↻ بروزرسانی</button></header>
+ <section id="messages" class="messages"><div class="empty">یک گفتگو را انتخاب کن تا پیام‌های واقعی حساب بارگذاری شوند.</div></section>
+ <form id="composer" class="composer"><textarea id="messageText" placeholder="پیام بنویس…" rows="1" disabled></textarea><button id="send" disabled>ارسال</button></form>
+</main>
+<aside class="profile"><div class="avatar" id="avatar">S+</div><h3 id="profileName">حساب کاربری</h3><p id="profilePhone">اطلاعات حساب</p><div class="info"><label>نام کاربری</label><b id="profileUsername">—</b></div><div class="info"><label>شناسه</label><b id="profileId">—</b></div><div class="info"><label>وضعیت</label><b>اتصال مستقیم به سروش‌پلاس</b></div><p class="muted" style="line-height:1.9;text-align:right;margin-top:22px">گفتگوها و پیام‌ها هنگام بازخوانی مستقیماً از حساب دریافت می‌شوند؛ برای نمایش پیام‌های جدید، بروزرسانی خودکار فعال است.</p>
+</aside></div>
+<script>
+const $=id=>document.getElementById(id);let token='',account='',peer='',dialogs=[],contacts=[],mode='chats',poll=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{...(opts.headers||{}),Authorization:'Bearer '+token,...(opts.body?{'Content-Type':'application/json'}:{})}});let j=await r.json().catch(()=>({detail:'پاسخ نامعتبر'}));if(!r.ok)throw Error(j.detail||'خطای ارتباط');return j}
+function status(t,err=false){$('sideStatus').textContent=t;$('sideStatus').className='status '+(err?'error':'')}
+async function loadAccounts(){const rows=await api('/api/admin/accounts');$('accounts').innerHTML=rows.map(a=>`<option value="${esc(a.id)}">${esc(a.display_name||a.phone||'حساب')} · ${esc(a.phone||'')}</option>`).join('');if(!rows.length)throw Error('هنوز حسابی وارد نشده؛ ابتدا مینی‌اپ ورود را کامل کن.');account=rows[0].id;$('accounts').value=account;await loadProfile();await loadDialogs()}
+async function loadProfile(){const p=await api(`/api/live/accounts/${account}/me`);const name=(p.first_name+' '+p.last_name).trim()||p.account||'حساب کاربری';$('profileName').textContent=name;$('profilePhone').textContent=p.phone||'';$('profileUsername').textContent=p.username?'@'+p.username:'—';$('profileId').textContent=p.id||'—';$('avatar').textContent=(name[0]||'S').toUpperCase()}
+async function loadDialogs(){dialogs=await api(`/api/live/accounts/${account}/dialogs?limit=150`);renderItems();$('liveDot').style.color='#27d4ad';status('گفتگوها از سرور سروش‌پلاس دریافت شدند')}
+function renderItems(){const q=$('search').value.trim().toLowerCase();const arr=(mode==='chats'?dialogs:contacts).filter(x=>[x.title,x.first_name,x.last_name,x.phone,x.username,x.last_message?.text].join(' ').toLowerCase().includes(q));$('items').innerHTML=arr.map(x=>mode==='chats'?`<div class="chat ${peer===x.id?'selected':''}" data-peer="${esc(x.id)}"><strong>${esc(x.title)}</strong><small>${esc(x.last_message?.text||'گفتگوی بدون پیام متنی')}</small></div>`:`<div class="chat" data-contact="${esc(x.id)}"><strong>${esc((x.first_name+' '+x.last_name).trim())}</strong><small>${esc(x.phone||x.username||'')}</small></div>`).join('')||'<div class="empty">موردی پیدا نشد.</div>';$('items').querySelectorAll('[data-peer]').forEach(el=>el.onclick=()=>selectChat(el.dataset.peer));$('items').querySelectorAll('[data-contact]').forEach(el=>el.onclick=()=>{const c=contacts.find(c=>c.id===el.dataset.contact);if(c){$('search').value=c.phone||c.username||'';$('chatsTab').click();}})}
+async function loadContacts(){contacts=await api(`/api/live/accounts/${account}/contacts`);mode='contacts';$('contactsTab').classList.add('active');$('chatsTab').classList.remove('active');renderItems();status(`${contacts.length} مخاطب از حساب دریافت شد`)}
+async function selectChat(id){peer=id;const d=dialogs.find(x=>x.id===id);$('chatTitle').textContent=d?.title||id;$('chatSub').textContent=d?.username?'@'+d.username:(d?.phone||'گفتگوی خصوصی');$('messageText').disabled=false;$('send').disabled=false;if(innerWidth<=620)$('app').classList.remove('mobile-list');await loadMessages();renderItems()}
+async function loadMessages(){if(!peer)return;const rows=await api(`/api/live/accounts/${account}/dialogs/${encodeURIComponent(peer)}/messages?limit=80`);$('messages').innerHTML=rows.map(m=>`<article class="bubble ${m.out?'out':''}">${esc(m.text|| (m.media?'[رسانه: '+m.media+']':'[پیام]'))}<time>${esc(m.date||'')}</time></article>`).join('')||'<div class="empty">هنوز پیامی در این گفتگو نیست.</div>';$('messages').scrollTop=$('messages').scrollHeight}
+$('connect').onclick=async()=>{token=$('token').value.trim();$('connect').disabled=true;try{await loadAccounts();$('login').classList.add('hide');$('app').classList.remove('hide');if(innerWidth<=620)$('app').classList.add('mobile-list');poll=setInterval(async()=>{try{await loadDialogs();if(peer)await loadMessages()}catch(e){status(e.message,true)}},12000)}catch(e){$('loginStatus').textContent=e.message;$('loginStatus').classList.add('error')}finally{$('connect').disabled=false}};
+$('accounts').onchange=async()=>{account=$('accounts').value;peer='';$('chatTitle').textContent='گفتگویی انتخاب نشده';$('messageText').disabled=true;$('send').disabled=true;try{await loadProfile();await loadDialogs()}catch(e){status(e.message,true)}};
+$('search').oninput=renderItems;$('chatsTab').onclick=()=>{mode='chats';$('chatsTab').classList.add('active');$('contactsTab').classList.remove('active');renderItems()};$('contactsTab').onclick=()=>loadContacts().catch(e=>status(e.message,true));
+$('refresh').onclick=async()=>{try{await loadDialogs();if(peer)await loadMessages();status('بروزرسانی انجام شد')}catch(e){status(e.message,true)}};
+$('composer').onsubmit=async e=>{e.preventDefault();const value=$('messageText').value.trim();if(!value||!peer)return;$('send').disabled=true;try{await api(`/api/live/accounts/${account}/dialogs/${encodeURIComponent(peer)}/messages`,{method:'POST',body:JSON.stringify({text:value})});$('messageText').value='';await loadMessages();await loadDialogs()}catch(err){status(err.message,true)}finally{$('send').disabled=false}};
+$('back').onclick=()=>$('app').classList.add('mobile-list');
+</script></body></html>
